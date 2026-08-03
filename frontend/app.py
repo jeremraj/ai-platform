@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 from config import API_BASE_URL
+import time
 
 st.title("Hello AI")
 if st.button("Get message from backend"):
@@ -32,3 +33,23 @@ if post_button:
                 st.warning("Server error. Please try again later.")
     else:
         st.error(f"Please enter the title and content before clicking Post button.")
+
+with st.form(key="chat"):
+    chat_message = st.text_input("Type to chat")
+    send_button = st.form_submit_button(label="Send")
+
+if send_button:
+    if chat_message:
+        with st.spinner("Thinking"):
+            try:
+                form_data = {"text": chat_message}
+                response = requests.post(f'{API_BASE_URL}chat',json=form_data)
+                reply = response.json()
+                st.markdown(reply["reply"])
+            except requests.exceptions.ConnectionError:
+                st.error("Can't reach the backend. Is it running on port 8000?")
+            except requests.exceptions.HTTPError as http_err:
+                st.error(f"Error: {response.status_code}")
+
+    else:
+        st.error("Please type first before sending.")
