@@ -1,7 +1,6 @@
 import streamlit as st
 import requests
 from config import API_BASE_URL
-import time
 
 st.title("Hello AI")
 if st.button("Get message from backend"):
@@ -34,22 +33,30 @@ if post_button:
     else:
         st.error(f"Please enter the title and content before clicking Post button.")
 
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
 with st.form(key="chat"):
     chat_message = st.text_input("Type to chat")
     send_button = st.form_submit_button(label="Send")
 
 if send_button:
     if chat_message:
+        st.session_state.chat_history.append({"role": "user", "text": chat_message})
         with st.spinner("Thinking"):
             try:
-                form_data = {"text": chat_message}
-                response = requests.post(f'{API_BASE_URL}chat',json=form_data)
-                reply = response.json()
-                st.markdown(reply["reply"])
+                response = requests.post(f'{API_BASE_URL}chat',json={"messages": st.session_state.chat_history})
+                response.raise_for_status()
+                data = response.json()
+                st.session_state.chat_history.append({"role": "assistant", "text": data["reply"]})
             except requests.exceptions.ConnectionError:
                 st.error("Can't reach the backend. Is it running on port 8000?")
             except requests.exceptions.HTTPError as http_err:
-                st.error(f"Error: {response.status_code}")
+                st.error(f"Backend returned {response.status_code}: {response.text}")
 
     else:
         st.error("Please type first before sending.")
+
+for msg in st.session_state.chat_history:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["text"])

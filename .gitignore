@@ -13,3 +13,6 @@ venv/
 
 # Environment
 .env
+
+#Devlog
+DEVLOG.md
