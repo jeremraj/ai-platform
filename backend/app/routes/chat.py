@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
-from backend.app.models.chat import ChatRequest
-from backend.app.services.chat_services import get_chatreply
+from app.models.chat import ChatRequest
+from app.services.chat_services import get_chatreply
 
 
 router = APIRouter(prefix="/api/v1", tags=["chat"])

@@ -8,7 +8,7 @@ if st.button("Get message from backend"):
         response = requests.get(API_BASE_URL)
         response.raise_for_status()
         data = response.json()
-        st.success(data["message"])
+        st.success(data)
     except requests.exceptions.ConnectionError:
         st.error("Can't reach the backend. Is it running on port 8000?")
 
@@ -21,7 +21,7 @@ if post_button:
     if post_title and post_content:
         try:
             form_data = {'title': post_title, 'content':post_content}
-            response = requests.post(f'{API_BASE_URL}echo',json=form_data)
+            response = requests.post(f'{API_BASE_URL}posts',json=form_data)
             st.success(f"Post title: {post_title} and Post content: {post_content}")
         except requests.exceptions.HTTPError as http_err:
             status_code = response.status_code

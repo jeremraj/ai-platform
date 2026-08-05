@@ -1,7 +1,7 @@
 from google import genai
 
-from backend.app.core.config import LLM_API_KEY
-from backend.app.models.chat import ChatRequest
+from app.core.config import LLM_API_KEY
+from app.models.chat import ChatRequest
 
 
 client = genai.Client(api_key=LLM_API_KEY)
