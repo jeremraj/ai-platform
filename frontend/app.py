@@ -45,7 +45,7 @@ if send_button:
         st.session_state.chat_history.append({"role": "user", "text": chat_message})
         with st.spinner("Thinking"):
             try:
-                response = requests.post(f'{API_BASE_URL}chat',json={"messages": st.session_state.chat_history})
+                response = requests.post(f'{API_BASE_URL}chat/',json={"messages": st.session_state.chat_history})
                 response.raise_for_status()
                 data = response.json()
                 st.session_state.chat_history.append({"role": "assistant", "text": data["reply"]})

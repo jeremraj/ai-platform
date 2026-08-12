@@ -1,6 +1,7 @@
+from fastapi import Depends
 from sqlalchemy.orm import Session
-
 from app.models.db_models import PostDB
+from app.core.database import get_db
 
 class PostRepository:
     def __init__(self, db: Session):
@@ -36,4 +37,8 @@ class PostRepository:
         self.db.delete(post)
         self.db.commit()
         return post
+
+#Indipendednt function not related to the PsotRepository class
+def get_post_repository(db: Session = Depends(get_db)) -> PostRepository:
+        return PostRepository(db)
         
